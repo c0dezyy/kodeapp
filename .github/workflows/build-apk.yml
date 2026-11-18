@@ -1,0 +1,52 @@
+name: Build Kodeshi APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check site URL is set
+        run: |
+          if grep -q "YOUR-DOMAIN" site_url.txt; then
+            echo "::error::Edit site_url.txt and put your real website address (https://...) in it."
+            exit 1
+          fi
+          echo "Site URL: $(cat site_url.txt)"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build signed release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk Kodeshi.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kodeshi-apk
+          path: Kodeshi.apk
+
+      - name: Publish as a GitHub Release (direct download link)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Kodeshi build ${{ github.run_number }}
+          files: Kodeshi.apk
