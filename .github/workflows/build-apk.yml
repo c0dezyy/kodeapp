@@ -14,13 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check site URL is set
+      - name: Unpack project
         run: |
-          if grep -q "YOUR-DOMAIN" site_url.txt; then
-            echo "::error::Edit site_url.txt and put your real website address (https://...) in it."
+          if [ -f kodeshi-app.zip ]; then
+            rm -rf kodeshi-app
+            unzip -oq kodeshi-app.zip
+          fi
+          if [ -f kodeshi-app/settings.gradle ]; then
+            DIR=kodeshi-app
+          else
+            DIR=$(dirname "$(find . -name settings.gradle -not -path './.git/*' | head -1)")
+          fi
+          if [ ! -f "$DIR/settings.gradle" ]; then
+            echo "::error::Project not found. Upload kodeshi-app.zip to the main page of this repo."
+            ls -R | head -50
             exit 1
           fi
-          echo "Site URL: $(cat site_url.txt)"
+          echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
+          echo "https://kodeshi.xyz" > "$DIR/site_url.txt"
+          echo "Project folder: $DIR"
+          ls -la "$DIR"
 
       - uses: actions/setup-java@v4
         with:
@@ -32,10 +45,12 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build signed release APK
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: |
+          cd "$PROJECT_DIR"
+          gradle assembleRelease --no-daemon --stacktrace
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Kodeshi.apk
+        run: cp "$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk" Kodeshi.apk
 
       - uses: actions/upload-artifact@v4
         with:
