@@ -14,22 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check files
-        run: |
-          if [ ! -f kodeshi-app.zip ]; then
-            echo "::error::Upload kodeshi-app.zip to the main page of this repo (same place as site_url.txt)."
-            exit 1
-          fi
-          if [ ! -f site_url.txt ] || grep -q "YOUR-DOMAIN" site_url.txt; then
-            echo "::error::site_url.txt must contain your real website address (https://...)."
-            exit 1
-          fi
-          echo "Site URL: $(cat site_url.txt)"
-
       - name: Unpack project
         run: |
+          if [ ! -f kodeshi-app.zip ]; then
+            echo "::error::Upload kodeshi-app.zip to the main page of this repo."
+            exit 1
+          fi
           unzip -q kodeshi-app.zip
-          cp site_url.txt kodeshi-app/site_url.txt
+          echo "https://kodeshi.xyz" > kodeshi-app/site_url.txt
+          echo "Site URL: $(cat kodeshi-app/site_url.txt)"
           ls kodeshi-app
 
       - uses: actions/setup-java@v4
