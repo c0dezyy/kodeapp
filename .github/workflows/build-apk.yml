@@ -20,7 +20,8 @@ jobs:
             echo "::error::Upload kodeshi-app.zip to the main page of this repo."
             exit 1
           fi
-          unzip -q kodeshi-app.zip
+          rm -rf kodeshi-app
+          unzip -oq kodeshi-app.zip
           echo "https://kodeshi.xyz" > kodeshi-app/site_url.txt
           echo "Site URL: $(cat kodeshi-app/site_url.txt)"
           ls kodeshi-app
