@@ -1,0 +1,9 @@
+<resources>
+	<color name="colorPrimary">#000000</color>
+	<color name="colorPrimaryDark">#000000</color>
+	<color name="colorAccent">#000000</color>
+	<color name="colorControlHighlight">#000000</color>
+	<color name="colorControlNormal">#000000</color>
+	<color name="accent">#8B5CF6</color>
+	<color name="bg">#050511</color>
+</resources>
