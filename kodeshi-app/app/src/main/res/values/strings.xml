@@ -1,5 +1,0 @@
-<resources>
-    <string name="app_name">Kodeshi</string>
-    <string name="channel_name">Kodeshi alerts</string>
-    <string name="channel_desc">Messages, friend requests and other alerts</string>
-</resources>
