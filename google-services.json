@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "245046783924",
+    "project_id": "kodeshi-9c5ce",
+    "storage_bucket": "kodeshi-9c5ce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:245046783924:android:c8091c21a18ad2ebf5cce1",
+        "android_client_info": {
+          "package_name": "com.kodeshi.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCv4kBQKjeP1tvmdj-YORKJ8bWBAx3oivY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:245046783924:android:1a3d04029f01d831f5cce1",
+        "android_client_info": {
+          "package_name": "kodeshi.xyz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCv4kBQKjeP1tvmdj-YORKJ8bWBAx3oivY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
