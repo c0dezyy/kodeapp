@@ -14,13 +14,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check site URL is set
+      - name: Check files
         run: |
-          if grep -q "YOUR-DOMAIN" site_url.txt; then
-            echo "::error::Edit site_url.txt and put your real website address (https://...) in it."
+          if [ ! -f kodeshi-app.zip ]; then
+            echo "::error::Upload kodeshi-app.zip to the main page of this repo (same place as site_url.txt)."
+            exit 1
+          fi
+          if [ ! -f site_url.txt ] || grep -q "YOUR-DOMAIN" site_url.txt; then
+            echo "::error::site_url.txt must contain your real website address (https://...)."
             exit 1
           fi
           echo "Site URL: $(cat site_url.txt)"
+
+      - name: Unpack project
+        run: |
+          unzip -q kodeshi-app.zip
+          cp site_url.txt kodeshi-app/site_url.txt
+          ls kodeshi-app
 
       - uses: actions/setup-java@v4
         with:
@@ -32,10 +42,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build signed release APK
+        working-directory: kodeshi-app
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Kodeshi.apk
+        run: cp kodeshi-app/app/build/outputs/apk/release/app-release.apk Kodeshi.apk
 
       - uses: actions/upload-artifact@v4
         with:
