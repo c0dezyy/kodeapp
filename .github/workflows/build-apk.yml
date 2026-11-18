@@ -27,13 +27,16 @@ jobs:
           fi
           if [ ! -f "$DIR/settings.gradle" ]; then
             echo "::error::Project not found. Upload kodeshi-app.zip to the main page of this repo."
-            ls -R | head -50
             exit 1
           fi
+          # optional: a google-services.json uploaded to the main page replaces the one in the zip
+          if [ -f google-services.json ]; then
+            cp google-services.json "$DIR/app/google-services.json"
+            echo "Using google-services.json from the repo main page"
+          fi
+          grep -o '"package_name": *"[^"]*"' "$DIR/app/google-services.json" || true
           echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
-          echo "https://kodeshi.xyz" > "$DIR/site_url.txt"
           echo "Project folder: $DIR"
-          ls -la "$DIR"
 
       - uses: actions/setup-java@v4
         with:
@@ -42,7 +45,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.13'
 
       - name: Build signed release APK
         run: |
