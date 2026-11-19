@@ -38,6 +38,16 @@ jobs:
           echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
           echo "Project folder: $DIR"
 
+      - name: App icon from kodelogo
+        run: |
+          LOGO=$(ls kodelogo.jpg kodelogo.jpeg kodelogo.png 2>/dev/null | head -1 || true)
+          if [ -n "$LOGO" ]; then
+            pip install pillow -q
+            python3 "$PROJECT_DIR/tools/make_icons.py" "$LOGO" "$PROJECT_DIR/app/src/main/res"
+          else
+            echo "No kodelogo.jpg found in the repo - keeping the current icon"
+          fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
